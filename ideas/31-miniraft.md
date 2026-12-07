@@ -1,0 +1,23 @@
+# 31. miniraft
+
+A replicated key-value service using Raft.
+
+- **Language:** Go
+- **Group:** Servers and daemons
+- **Compare with:** etcd (tiny subset)
+- **Rule:** written from scratch; no library that already does the main job.
+
+## Milestones
+
+One chat per milestone, 8 to 10 prompts each.
+
+1. Plan and architecture: no features yet. Agree what it does and does not do, the layout of the code, how it is tested. Write DESIGN.md, a FEATURES.md checklist and an empty skeleton with one passing test.
+2. One node with a log.
+3. Leader election.
+4. Log replication.
+5. A key-value state machine with a client.
+6. Snapshots and log trimming.
+7. Bug round: no new features. Use it on real inputs, compare with etcd (tiny subset), fix what differs.
+8. Speed: measure it on big inputs, find the slow parts, make them faster. Keep sample data small.
+9. Membership changes, a test harness that drops messages.
+10. Clean-up and 1.0: tidy code that has grown messy, complete the help and README, close or drop what is left on FEATURES.md, set the version to 1.0.0.
