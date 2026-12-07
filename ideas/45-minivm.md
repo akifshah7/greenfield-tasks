@@ -1,0 +1,23 @@
+# 45. minivm
+
+A container-style process sandbox runner.
+
+- **Language:** Go
+- **Group:** Systems
+- **Compare with:** bubblewrap
+- **Rule:** written from scratch; no library that already does the main job.
+
+## Milestones
+
+One chat per milestone, 8 to 10 prompts each.
+
+1. Plan and architecture: no features yet. Agree what it does and does not do, the layout of the code, how it is tested. Write DESIGN.md, a FEATURES.md checklist and an empty skeleton with one passing test.
+2. Run a command in a new root folder.
+3. Namespaces for processes and mounts.
+4. Read-only binds, temp folders.
+5. Resource limits with cgroups.
+6. A config file per sandbox.
+7. Bug round: no new features. Use it on real inputs, compare with bubblewrap, fix what differs.
+8. Speed: measure it on big inputs, find the slow parts, make them faster. Keep sample data small.
+9. Clean-up after kills, exit code passing.
+10. Clean-up and 1.0: tidy code that has grown messy, complete --help and README, close or drop what is left on FEATURES.md, set the version to 1.0.0.
