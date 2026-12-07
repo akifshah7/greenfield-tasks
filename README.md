@@ -47,15 +47,19 @@ A new sitting remembers nothing of the earlier ones. Three files carry the proje
 
 The main job of the project is written by hand. A database does not use a database library, and a spreadsheet does not use a formula library. Small helper libraries are fine, but they are chosen up front and fixed, because the work runs offline and nothing can be downloaded later.
 
-### 10. Results must be checkable
+### 10. Everything happens offline
+
+The machine has no internet while the work is done. The compiler, build tools, test tools, the fixed libraries and the reference tool are installed beforehand, and nothing can be downloaded later. No project needs an account, a key or a paid service. Servers and daemons on this list are built and tested on the loopback address, with their own test clients, so they need no outside network either. A prompt never asks to install or download anything.
+
+### 11. Results must be checkable
 
 Every idea names an existing tool to compare against. Checks are real commands run on the final build, with the output compared to that tool where possible. Desktop apps need a script mode that runs with no window, so the same checks work on a server. Only what the prompts asked for is checked.
 
-### 11. Everything stays inside the project folder
+### 12. Everything stays inside the project folder
 
 All files, sample data and builds stay in the project folder, with throwaway files in a git-ignored `scratch/` folder kept small (tens of megabytes, not gigabytes). Build output, scratch files and tool folders are never committed. A recorded sitting cannot be replayed if the work leaned on files outside the folder.
 
-### 12. One commit per milestone
+### 13. One commit per milestone
 
 After each sitting the project is pushed as one commit. The next sitting starts from a fresh clone of it. The history then reads as ten steps from empty to 1.0, and any step can be checked on its own.
 
@@ -119,7 +123,7 @@ Every project follows the same 10 steps:
 | 30 | [minismtp](ideas/30-minismtp.md) | Go | A mail server that receives and stores mail | Postfix (receive only) |
 | 31 | [miniraft](ideas/31-miniraft.md) | Go | A replicated key-value service using Raft | etcd (tiny subset) |
 | 32 | [minisched](ideas/32-minisched.md) | Rust | A job scheduler daemon with a control client | systemd timers |
-| 33 | [minisync](ideas/33-minisync.md) | Rust | A two-way folder sync daemon between machines | Syncthing (tiny subset) |
+| 33 | [minisync](ideas/33-minisync.md) | Rust | A two-way folder sync daemon, tested between two instances on one machine | Syncthing (tiny subset) |
 | 34 | [miniftp](ideas/34-miniftp.md) | C | An FTP server | vsftpd |
 
 ### Languages and compilers

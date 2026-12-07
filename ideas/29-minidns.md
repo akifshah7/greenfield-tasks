@@ -6,6 +6,7 @@ A DNS server and resolver.
 - **Group:** Servers and daemons
 - **Compare with:** BIND and dig
 - **Rule:** written from scratch; no library that already does the main job.
+- **Offline:** the whole build happens with no internet. Install the Rust toolchain, the fixed set of libraries and the reference tool beforehand. Anything that talks over a network is tested on the loopback address only.
 
 ## Milestones
 
@@ -14,7 +15,7 @@ One chat per milestone, 8 to 10 prompts each.
 1. Plan and architecture: no features yet. Agree what it does and does not do, the layout of the code, how it is tested. Write DESIGN.md, a FEATURES.md checklist and an empty skeleton with one passing test.
 2. Parse and build DNS packets.
 3. Answer from a zone file.
-4. Recursive lookups.
+4. Recursive lookups against local test servers on the loopback address.
 5. Caching with TTLs.
 6. TCP fallback and big answers.
 7. Bug round: no new features. Use it on real inputs, compare with BIND and dig, fix what differs.

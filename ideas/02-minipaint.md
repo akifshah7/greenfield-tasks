@@ -6,6 +6,7 @@ A native pixel paint program.
 - **Group:** Desktop apps
 - **Compare with:** MS Paint
 - **Rule:** written from scratch; no library that already does the main job.
+- **Offline:** the whole build happens with no internet. Install the C++ toolchain, the fixed set of libraries and the reference tool beforehand. Anything that talks over a network is tested on the loopback address only.
 
 ## Milestones
 

@@ -6,6 +6,7 @@ A container runtime.
 - **Group:** Systems
 - **Compare with:** runc (tiny subset)
 - **Rule:** written from scratch; no library that already does the main job.
+- **Offline:** the whole build happens with no internet. Install the Go toolchain, the fixed set of libraries and the reference tool beforehand. Anything that talks over a network is tested on the loopback address only.
 
 ## Milestones
 
