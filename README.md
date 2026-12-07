@@ -1,6 +1,6 @@
-# 50 ideas for 0-to-1 coding projects
+# greenfield-tasks
 
-Fifty small projects to build from an empty folder with a coding agent, one milestone per chat.
+Fifty greenfield tasks: small projects to build from an empty folder with a coding agent, one milestone per chat.
 
 - None of them is a web project, a command line utility or a game: they are native desktop apps, storage engines, servers and daemons, languages and compilers, systems software, and media and science programs.
 - Each one has an existing tool to compare its behaviour with.
