@@ -4,7 +4,7 @@ Fifty greenfield tasks: small projects to build from an empty folder with a codi
 
 - None of them is a web project, a command line utility or a game: they are native desktop apps, storage engines, servers and daemons, languages and compilers, systems software, and media and science programs.
 - Each one has an existing tool to compare its behaviour with.
-- Each one has 10 milestones in its own file under `ideas/`.
+- Each one has its own page under `ideas/` with 10 milestones and a table of 10 proposed turns for each: 100 turns per project, 5,000 in all.
 - They are sized to work offline: everything is written from scratch with a small, fixed set of libraries.
 
 ## The principles
@@ -62,6 +62,19 @@ All files, sample data and builds stay in the project folder, with throwaway fil
 ### 13. One commit per milestone
 
 After each sitting the project is pushed as one commit. The next sitting starts from a fresh clone of it. The history then reads as ten steps from empty to 1.0, and any step can be checked on its own.
+
+
+## Using a milestone
+
+Each project page has one table per milestone, with 10 proposed turns. Every row gives a prompt, when to use it, and what to check afterward on the actual build.
+
+- **Start with turn one.** It is an open request that says what someone wants to do and leaves the implementation choices to the agent. Then try the check beside it.
+- **Before the next turn, look at what happened.** Write down the input you tried, what you saw, and what you want changed.
+- **Read "When to use it" before picking the next row.** Turns two and seven each offer two rows for the same turn. Use the first when the check passed. Use the second, the repair row, when the check showed a problem, then run the failed check again.
+- **Your own observation beats the plan.** A different bug, an awkward interaction or a change of taste can make a better next prompt than the planned one. Spend the turn on what you saw and move the planned row later.
+- **Turn ten is the wrap-up.** It asks for the tests to be run, the notes files to be updated and a summary. Its check tells you whether the milestone is ready to save.
+
+These tables are AI-authored planning examples. In a real run, the person at the keyboard writes the actual prompts from what they see first-hand, in their own words.
 
 
 ## How each project is laid out

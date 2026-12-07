@@ -54,6 +54,7 @@ miniray|C++|Media and science|A ray tracer that renders scenes to image files|PO
 minicodec|C|Media and science|An audio codec with encoder and decoder|FLAC|Read and write WAV;Linear prediction;Entropy coding of residuals;A file format with frames and seeking;Stereo decorrelation;Bit-exact round trips, checksums, streaming
 """
 PRINCIPLES = '## The principles\n\nThese are the rules every project on this list follows. They matter more than the idea itself: a good idea run without them gives a poor result.\n\n### 1. Start from zero\n\nThe project begins as an empty repository that only builds. Nothing is copied in from an existing code base. The point is to see a whole product come into being, with every design choice made along the way and visible in the history.\n\n### 2. No web development\n\nNo websites, web apps, browser front ends or web servers as the product. The same goes for small command line utilities and games on this list. What is left is software with real internals: desktop apps, storage engines, servers, compilers, systems code.\n\n### 3. Small enough to finish, deep enough to matter\n\nEach project must reach a usable 1.0 in ten sittings. That rules out anything huge. It must also have enough depth that later work depends on early decisions, so a weak design shows up by milestone 6 or 7 as slow or tangled code.\n\n### 4. Plan all 10 milestones before any code\n\nThe ten milestones are written and agreed first. Without a plan the work drifts, and one sitting ends up doing three things while another does nothing. Each milestone gets one or two lines of goals, and the prompts are written from those lines.\n\n### 5. Milestone 1 is a discussion, not a build\n\nThe first sitting builds no features. The user and the agent go back and forth on the architecture: language, libraries, code layout, testing, and what the product will not do. The agent proposes and the user decides, disagreeing at least once. It ends with a design note, a feature checklist and an empty skeleton that builds.\n\n### 6. Build like a normal coding session\n\nMilestones 2 to 9 go the way real work goes: ask for one thing, try it, say what is wrong, ask for the next thing. The plan always includes one bug round, where the user reports problems found in use, and one milestone that is not about features, such as speed. Milestone 10 is clean-up and a first release.\n\n### 7. Loose prompts, one small ask at a time\n\nPrompts say what is wanted, never how to build it. They sound like a person typing at a keyboard: short, casual, one small request each. Each prompt is written only after reading the last reply and reacts to it. No pasted code, no step lists. Big bundled requests make a sitting slow and hide where the agent made its own choices.\n\n### 8. Each sitting starts fresh, so the notes live in the repository\n\nA new sitting remembers nothing of the earlier ones. Three files carry the project forward: `DESIGN.md` (decisions and reasons), `FEATURES.md` (the checklist, ticked as work is done) and `CHANGELOG.md` (one entry per sitting). The first prompt of a sitting points at them. The last prompt always asks for the same wrap-up: run all tests and fix failures, update the three files, give a short summary.\n\n### 9. Written from scratch\n\nThe main job of the project is written by hand. A database does not use a database library, and a spreadsheet does not use a formula library. Small helper libraries are fine, but they are chosen up front and fixed, because the work runs offline and nothing can be downloaded later.\n\n### 10. Everything happens offline\n\nThe machine has no internet while the work is done. The compiler, build tools, test tools, the fixed libraries and the reference tool are installed beforehand, and nothing can be downloaded later. No project needs an account, a key or a paid service. Servers and daemons on this list are built and tested on the loopback address, with their own test clients, so they need no outside network either. A prompt never asks to install or download anything.\n\n### 11. Results must be checkable\n\nEvery idea names an existing tool to compare against. Checks are real commands run on the final build, with the output compared to that tool where possible. Desktop apps need a script mode that runs with no window, so the same checks work on a server. Only what the prompts asked for is checked.\n\n### 12. Everything stays inside the project folder\n\nAll files, sample data and builds stay in the project folder, with throwaway files in a git-ignored `scratch/` folder kept small (tens of megabytes, not gigabytes). Build output, scratch files and tool folders are never committed. A recorded sitting cannot be replayed if the work leaned on files outside the folder.\n\n### 13. One commit per milestone\n\nAfter each sitting the project is pushed as one commit. The next sitting starts from a fresh clone of it. The history then reads as ten steps from empty to 1.0, and any step can be checked on its own.\n\n'
+USING = '## Using a milestone\n\nEach project page has one table per milestone, with 10 proposed turns. Every row gives a prompt, when to use it, and what to check afterward on the actual build.\n\n- **Start with turn one.** It is an open request that says what someone wants to do and leaves the implementation choices to the agent. Then try the check beside it.\n- **Before the next turn, look at what happened.** Write down the input you tried, what you saw, and what you want changed.\n- **Read "When to use it" before picking the next row.** Turns two and seven each offer two rows for the same turn. Use the first when the check passed. Use the second, the repair row, when the check showed a problem, then run the failed check again.\n- **Your own observation beats the plan.** A different bug, an awkward interaction or a change of taste can make a better next prompt than the planned one. Spend the turn on what you saw and move the planned row later.\n- **Turn ten is the wrap-up.** It asks for the tests to be run, the notes files to be updated and a summary. Its check tells you whether the milestone is ready to save.\n\nThese tables are AI-authored planning examples. In a real run, the person at the keyboard writes the actual prompts from what they see first-hand, in their own words.\n\n'
 ideas=[]
 for line in RAW.strip().splitlines():
     name,lang,group,what,ref,ms=line.split("|"); ms=ms.split(";"); assert len(ms)==6,name
@@ -61,7 +62,7 @@ for line in RAW.strip().splitlines():
 assert len(ideas)==50, len(ideas)
 os.makedirs(os.path.join(OUT,"ideas"),exist_ok=True)
 import json
-PROMPTS = json.load(open(os.path.join(OUT,"prompts.json"))) if os.path.exists(os.path.join(OUT,"prompts.json")) else {}
+PROMPTS = json.load(open(os.path.join(OUT,"turns.json"))) if os.path.exists(os.path.join(OUT,"turns.json")) else {}
 DUMP = []
 for i,d in enumerate(ideas,1):
     m=d["ms"]
@@ -80,11 +81,16 @@ for i,d in enumerate(ideas,1):
     body+=["%d. %s"%(k,s if s.endswith(".") else s+".") for k,s in enumerate(stages,1)]
     ps=PROMPTS.get(d["name"])
     if ps:
-        body+=["","## Prompts","",
-               "A starting script for each milestone, written the way a real user types. In a real run, send one prompt, read the reply, and adjust the next prompt to what the agent actually said and did. The bug reports in milestone 7 are examples: report what you really see.",""]
-        for k,(s,pl) in enumerate(zip(stages,ps),1):
-            body+=["### Milestone %d: %s"%(k,s.split(":")[0].split(";")[0].rstrip(".")),""]
-            body+=["%d. %s"%(j,p.replace("\n"," ").strip()) for j,p in enumerate(pl,1)]
+        titles=[s.split(":")[0].split(";")[0].rstrip(".") for s in stages]
+        anchor=lambda k,t: "#"+re.sub(r"[^a-z0-9 -]","",("%d %s"%(k,t)).lower()).replace(" ","-")
+        body=body[:body.index("## Milestones")]
+        body+=["**Milestones** — "+" · ".join("[%s](%s)"%(t,anchor(k,t)) for k,t in enumerate(titles,1)),"",
+               "One chat per milestone, 10 turns each. [How to use a milestone](../README.md#using-a-milestone)",""]
+        esc=lambda x: str(x).replace("|","\\|").replace("\n"," ").strip()
+        for k,(s,t,rows) in enumerate(zip(stages,titles,ps),1):
+            body+=["## %d. %s"%(k,t),"","**Goal.** "+(s if s.endswith(".") else s+"."),"",
+                   "| Turn | When to use it | Proposed prompt | What to check afterward |","| --- | --- | --- | --- |"]
+            body+=["| %s | %s | %s | %s |"%(r["turn"],esc(r["when"]),esc(r["prompt"]),esc(r["check"])) for r in rows]
             body.append("")
     open(os.path.join(OUT,"ideas","%02d-%s.md"%(i,d["name"])),"w").write("\n".join(body).rstrip()+"\n")
 if os.environ.get("DUMP_IDEAS"): json.dump(DUMP,open(os.environ["DUMP_IDEAS"],"w"),indent=1)
@@ -92,9 +98,10 @@ r=["# greenfield-tasks","",
    "Fifty greenfield tasks: small projects to build from an empty folder with a coding agent, one milestone per chat.","",
    "- None of them is a web project, a command line utility or a game: they are native desktop apps, storage engines, servers and daemons, languages and compilers, systems software, and media and science programs.",
    "- Each one has an existing tool to compare its behaviour with.",
-   "- Each one has 10 milestones in its own file under `ideas/`.",
+   "- Each one has its own page under `ideas/` with 10 milestones and a table of 10 proposed turns for each: 100 turns per project, 5,000 in all.",
    "- They are sized to work offline: everything is written from scratch with a small, fixed set of libraries.","",
    *PRINCIPLES.split("\n"),
+   *USING.split("\n"),
    "## How each project is laid out","",
    "Every project follows the same 10 steps:","",
    "1. Plan and architecture (discussion, no features)",
